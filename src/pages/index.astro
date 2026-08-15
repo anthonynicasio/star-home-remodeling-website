@@ -11,7 +11,7 @@ const categories = [
   {
     title: 'Best Sellers',
     subtitle: 'The arrangements DC loves most',
-    image: '/images/florist-best-sellers-crop.webp',
+    image: '/images/florist-best-sellers-full.webp',
     href: `${storeUrl}/best-sellers/cat2200002`,
     stage: 'bg-[#f2dfe8]',
     frame: 'rounded-[8rem_8rem_2rem_2rem]',
@@ -19,7 +19,7 @@ const categories = [
   {
     title: 'Birthday',
     subtitle: 'Colorful blooms for their day',
-    image: '/images/florist-birthday-flowers-crop.webp',
+    image: '/images/florist-birthday-flowers-full.webp',
     href: `${storeUrl}/birthday/cat210008`,
     stage: 'bg-[#e6e8df]',
     frame: 'rounded-[7rem_2rem_7rem_2rem]',
@@ -27,7 +27,7 @@ const categories = [
   {
     title: 'Roses',
     subtitle: 'A classic, beautifully reimagined',
-    image: '/images/florist-roses-crop.webp',
+    image: '/images/florist-roses-full.webp',
     href: `${storeUrl}/roses/cat2200004`,
     stage: 'bg-[#f7ddd6]',
     frame: 'rounded-[50%_50%_2rem_2rem]',
@@ -35,7 +35,7 @@ const categories = [
   {
     title: 'Get Well',
     subtitle: 'A little sunshine, delivered',
-    image: '/images/florist-get-well-flowers-crop.webp',
+    image: '/images/florist-get-well-flowers-full.webp',
     href: `${storeUrl}/get-well/cat2210009`,
     stage: 'bg-[#f4ebc8]',
     frame: 'rounded-[2rem_7rem_2rem_7rem]',
@@ -46,25 +46,25 @@ const products = [
   {
     name: 'Love You to the Moon',
     price: '$169.99',
-    image: '/images/florist-best-sellers-crop.webp',
+    image: '/images/florist-best-sellers-full.webp',
     stage: 'bg-[#eedde6]',
   },
   {
     name: 'Beautiful in Blue',
     price: '$139.99',
-    image: '/images/florist-birthday-flowers-crop.webp',
+    image: '/images/florist-birthday-flowers-full.webp',
     stage: 'bg-[#e2e5db]',
   },
   {
     name: 'Brighten Your Day',
     price: '$119.99',
-    image: '/images/florist-get-well-flowers-crop.webp',
+    image: '/images/florist-get-well-flowers-full.webp',
     stage: 'bg-[#f3e9c4]',
   },
   {
     name: "Designer’s Choice — Bright & Bold",
     price: '$99.99',
-    image: '/images/florist-roses-crop.webp',
+    image: '/images/florist-roses-full.webp',
     stage: 'bg-[#f5d8d1]',
   },
 ];
@@ -194,10 +194,10 @@ const localBusinessSchema = {
 
         <div class="relative mx-auto w-full max-w-[520px] lg:mr-0">
           <div class="absolute -left-6 -top-7 h-28 w-28 rounded-full bg-accent/20 blur-sm sm:-left-12 sm:h-40 sm:w-40"></div>
-          <div class="flower-stage relative aspect-[4/5] overflow-hidden rounded-[11rem_11rem_2.5rem_2.5rem] p-5 shadow-[0_35px_90px_rgb(100_19_79_/_0.16)] sm:p-7">
-            <div class="absolute inset-x-8 top-8 h-[62%] rounded-[999px_999px_3rem_3rem] border border-white/70 bg-white/35"></div>
+          <div class="flower-stage relative aspect-[4/5] overflow-hidden rounded-[11rem_11rem_2.5rem_2.5rem] p-8 shadow-[0_35px_90px_rgb(100_19_79_/_0.16)] sm:p-11">
+            <div class="absolute inset-x-10 top-10 h-[60%] rounded-[999px_999px_3rem_3rem] border border-white/70 bg-white/35"></div>
             <img
-              src="/images/florist-best-sellers-crop.webp"
+              src="/images/florist-best-sellers-full.webp"
               alt="Elegant arrangement of pink roses and white lilies"
               width="1000"
               height="1100"
@@ -251,14 +251,14 @@ const localBusinessSchema = {
         <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {categories.map((category) => (
             <a href={category.href} class="group petal-card">
-              <div class:list={['aspect-[4/5] p-2.5 sm:p-4', category.stage]}>
+              <div class:list={['aspect-[4/5] p-4 sm:p-6', category.stage]}>
                 <div class:list={['h-full overflow-hidden border border-white/80 bg-white/35 shadow-[inset_0_0_0_1px_rgb(100_19_79_/_0.03)]', category.frame]}>
                   <img
                     src={category.image}
                     alt=""
                     width="1000"
                     height="1100"
-                    class="h-full w-full object-contain p-1 mix-blend-multiply transition duration-700 group-hover:scale-[1.04] sm:p-2"
+                    class="h-full w-full object-contain p-3 mix-blend-multiply transition duration-700 group-hover:scale-[1.035] sm:p-5"
                     loading="lazy"
                   />
                 </div>
@@ -283,11 +283,11 @@ const localBusinessSchema = {
           <div class="absolute -left-24 top-10 h-72 w-72 rounded-full border-[46px] border-white/15"></div>
           <div class="absolute inset-7 rounded-[10rem_10rem_2.5rem_2.5rem] border border-white/60 bg-[#f1e6ee] sm:inset-12"></div>
           <img
-            src="/images/florist-birthday-flowers-crop.webp"
+            src="/images/florist-birthday-flowers-full.webp"
             alt="Purple and green floral arrangement handcrafted by a florist"
             width="1000"
             height="1100"
-            class="absolute inset-0 h-full w-full object-contain p-8 mix-blend-multiply sm:p-12"
+            class="absolute inset-0 h-full w-full object-contain p-12 mix-blend-multiply sm:p-16"
             loading="lazy"
           />
           <div class="absolute bottom-6 left-6 rounded-full bg-white/95 px-5 py-3 text-sm font-semibold text-brand-900 shadow-lg sm:bottom-10 sm:left-10">
@@ -332,7 +332,7 @@ const localBusinessSchema = {
         <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {products.map((product, index) => (
             <a href={`${storeUrl}/best-sellers/cat2200002`} class="group overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-soft)]">
-              <div class:list={['relative aspect-[4/5] p-2.5 sm:p-4', product.stage]}>
+              <div class:list={['relative aspect-[4/5] p-4 sm:p-6', product.stage]}>
                 {index === 0 && <span class="absolute left-3 top-3 z-10 rounded-full bg-brand-800 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-white">Most loved</span>}
                 <div class="h-full overflow-hidden rounded-[7rem_7rem_1.5rem_1.5rem] border border-white/80 bg-white/35">
                   <img
@@ -340,7 +340,7 @@ const localBusinessSchema = {
                     alt={product.name}
                     width="1000"
                     height="1100"
-                    class="h-full w-full object-contain p-1 mix-blend-multiply transition duration-700 group-hover:scale-[1.04] sm:p-2"
+                    class="h-full w-full object-contain p-3 mix-blend-multiply transition duration-700 group-hover:scale-[1.035] sm:p-5"
                     loading="lazy"
                   />
                 </div>
