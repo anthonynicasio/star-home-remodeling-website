@@ -25,9 +25,9 @@ export const siteConfig = {
     sunday: 'Sunday: 7:00 AM – 12:00 PM',
   },
   social: {
-    facebook: '',
-    instagram: '',
-    google: '',
+    facebook: '' as string,
+    instagram: '' as string,
+    google: '' as string,
   },
   licensedAndInsured: false,
   license: {
