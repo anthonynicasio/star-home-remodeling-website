@@ -1,0 +1,528 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Schema from '../components/seo/Schema.astro';
+import { Icon } from 'astro-icon/components';
+
+const storeUrl = 'https://www.carusoflorist.net';
+const consultationUrl = 'https://weddingconsultation.typeform.com/to/UwSBu38d';
+const phone = '(202) 223-3816';
+const phoneHref = 'tel:+12022233816';
+
+const services = [
+  {
+    number: '01',
+    title: 'Personal flowers',
+    description:
+      'Bouquets, boutonnieres, corsages, and floral details composed to feel cohesive, personal, and effortless.',
+    image: '/images/weddings/wedding-detail.webp',
+    alt: 'Blush rose and white calla lily bridal bouquet',
+  },
+  {
+    number: '02',
+    title: 'Ceremony design',
+    description:
+      'Floral moments for the aisle, altar, chuppah, entry, and every meaningful place where your story unfolds.',
+    image: '/images/weddings/bride-white-bouquet.webp',
+    alt: 'Newlywed couple with an elegant white bridal bouquet',
+  },
+  {
+    number: '03',
+    title: 'Reception florals',
+    description:
+      'Centerpieces and room-defining installations that carry your vision beautifully from dinner through dancing.',
+    image: '/images/weddings/reception-toast.webp',
+    alt: 'Wedding guests toasting over a flower-filled reception table',
+  },
+];
+
+const process = [
+  {
+    number: '01',
+    title: 'Tell us your story',
+    description: 'Share your date, venue, priorities, and the atmosphere you want your celebration to hold.',
+  },
+  {
+    number: '02',
+    title: 'Shape the vision',
+    description: 'We translate your inspiration into a thoughtful floral direction designed around your day.',
+  },
+  {
+    number: '03',
+    title: 'Refine every detail',
+    description: 'Together, we align flowers, color, scale, and placement so the full experience feels connected.',
+  },
+  {
+    number: '04',
+    title: 'Enjoy the moment',
+    description: 'Our team prepares, delivers, and installs your flowers with the care your wedding deserves.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'When should we begin planning our wedding flowers?',
+    answer:
+      'Reach out as soon as your date and venue are confirmed. Beginning early gives us the best opportunity to understand your vision, source thoughtfully, and plan each floral moment with care.',
+  },
+  {
+    question: 'Do you create custom wedding designs?',
+    answer:
+      'Yes. Every proposal is created around the couple, season, venue, and celebration. We do not use a one-size-fits-all floral package.',
+  },
+  {
+    question: 'Can you design both ceremony and reception flowers?',
+    answer:
+      'Yes. Caruso Florist can create personal flowers, ceremony arrangements, reception centerpieces, and larger floral installations as part of one cohesive design.',
+  },
+  {
+    question: 'Do you serve venues outside Washington, DC?',
+    answer:
+      'Caruso Florist serves weddings throughout Washington, DC and the surrounding area. Share your venue in the consultation request so the team can confirm availability and logistics.',
+  },
+];
+
+const weddingServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Custom Wedding Floral Design',
+  serviceType: 'Wedding florist and event floral design',
+  areaServed: {
+    '@type': 'City',
+    name: 'Washington, DC',
+  },
+  provider: {
+    '@type': 'Florist',
+    name: 'Caruso Florist & Flower Delivery',
+    url: storeUrl,
+    telephone: '+1-202-223-3816',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1717 M Street NW',
+      addressLocality: 'Washington',
+      addressRegion: 'DC',
+      postalCode: '20036',
+      addressCountry: 'US',
+    },
+  },
+};
+---
+
+<Layout
+  title="Washington, DC Wedding Florist | Caruso Florist"
+  description="Custom wedding flowers in Washington, DC, designed around your story. Explore bridal bouquets, ceremony flowers, reception florals, and full-service floral design."
+  canonical={`${storeUrl}/weddings`}
+  ogImage={`${storeUrl}/images/weddings/hero-bridesmaids.webp`}
+>
+  <Schema schema={weddingServiceSchema} />
+
+  <a
+    href="#wedding-content"
+    class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-brand-950 px-5 py-3 text-sm font-semibold text-white transition focus:translate-y-0"
+  >
+    Skip to content
+  </a>
+
+  <div class="bg-brand-950 text-white">
+    <div class="site-shell flex min-h-10 items-center justify-center gap-2 py-2 text-center text-xs font-medium tracking-wide sm:text-sm">
+      <Icon name="lucide:sparkles" class="h-4 w-4 text-brand-200" aria-hidden="true" />
+      <span>Custom wedding flowers throughout Washington, DC</span>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-50 border-b border-brand-950/10 bg-canvas/95 backdrop-blur-xl">
+    <div class="site-shell flex min-h-[82px] items-center justify-between gap-5 lg:min-h-[96px]">
+      <a href="/" class="shrink-0" aria-label="Caruso Florist home">
+        <img
+          src="/caruso-florist-logo.png"
+          alt="Caruso Florist and Flower Delivery"
+          width="1368"
+          height="492"
+          class="h-auto w-[180px] sm:w-[215px] lg:w-[230px]"
+        />
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Wedding page navigation">
+        <a href="#experience" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">The experience</a>
+        <a href="#services" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">What we create</a>
+        <a href="#portfolio" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Our work</a>
+        <a href="#process" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Process</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <a href="/" class="px-3 py-3 text-sm font-semibold text-brand-800 hover:text-brand-950">Shop flowers</a>
+        <a href={consultationUrl} class="btn btn-primary">Request a consultation</a>
+      </div>
+
+      <details class="group relative lg:hidden">
+        <summary
+          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-brand-900/15 bg-white text-brand-900 [&::-webkit-details-marker]:hidden"
+        >
+          <span class="sr-only">Open menu</span>
+          <Icon name="lucide:menu" class="h-5 w-5 group-open:hidden" aria-hidden="true" />
+          <Icon name="lucide:x" class="hidden h-5 w-5 group-open:block" aria-hidden="true" />
+        </summary>
+        <nav
+          class="absolute right-0 top-14 w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-brand-900/10 bg-white p-4 shadow-[var(--shadow-card)]"
+          aria-label="Mobile wedding navigation"
+        >
+          <a href="#experience" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">The experience</a>
+          <a href="#services" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">What we create</a>
+          <a href="#portfolio" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Our work</a>
+          <a href="#process" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Our process</a>
+          <div class="mt-3 grid gap-2 border-t border-brand-900/10 pt-4">
+            <a href={consultationUrl} class="btn btn-primary w-full">Request a consultation</a>
+            <a href="/" class="btn btn-secondary w-full">Return to flower shop</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="wedding-content">
+    <section class="relative overflow-hidden bg-[#f8f4ef]">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_16%_20%,rgb(231_200_221_/_0.28),transparent_28%)]"></div>
+      <div class="site-shell relative grid items-stretch lg:min-h-[720px] lg:grid-cols-[.76fr_1.24fr]">
+        <div class="flex items-center py-16 sm:py-20 lg:py-24 lg:pr-12 xl:pr-16">
+          <div class="relative z-10 max-w-xl">
+            <p class="eyebrow">Wedding flowers · Washington, DC</p>
+            <h1 class="font-display text-[clamp(3.4rem,7vw,7.1rem)] font-medium leading-[0.83] tracking-[-0.045em] text-brand-950">
+              Flowers that feel
+              <span class="block italic text-brand-700">entirely like you.</span>
+            </h1>
+            <p class="body-copy mt-8 max-w-lg">
+              Thoughtful floral design for the moments you will remember forever—personal, artful, and created around your story.
+            </p>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href={consultationUrl} class="btn btn-primary">
+                Begin your consultation
+                <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#portfolio" class="btn btn-secondary">Explore our work</a>
+            </div>
+            <p class="mt-7 flex items-center gap-2 text-sm text-muted">
+              <Icon name="lucide:map-pin" class="h-4 w-4 text-brand-700" aria-hidden="true" />
+              Serving celebrations across DC and the surrounding area
+            </p>
+          </div>
+        </div>
+
+        <div class="relative min-h-[500px] pb-8 sm:min-h-[620px] lg:my-10 lg:min-h-0 lg:pb-0">
+          <div class="absolute inset-0 overflow-hidden rounded-[10rem_10rem_1.5rem_1.5rem] bg-brand-100 lg:rounded-[15rem_15rem_2rem_2rem]">
+            <img
+              src="/images/weddings/hero-bridesmaids.webp"
+              alt="Wedding party holding bright, custom-designed bouquets"
+              width="2400"
+              height="1600"
+              class="h-full w-full object-cover object-[58%_center]"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-950/25 via-transparent to-white/5"></div>
+          </div>
+          <div class="absolute bottom-1 left-4 rounded-2xl border border-white/60 bg-white/95 p-4 shadow-[var(--shadow-soft)] sm:bottom-3 sm:left-8 sm:p-5 lg:-left-8 lg:bottom-8">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                <Icon name="lucide:flower-2" class="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <strong class="block font-display text-xl font-semibold text-brand-950">Bespoke by nature</strong>
+                <span class="text-xs text-muted">No two celebrations are alike</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Wedding floral service highlights" class="border-y border-brand-900/10 bg-white">
+      <div class="site-shell grid divide-y divide-brand-900/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="flex items-center gap-3 py-5 sm:justify-center sm:px-4">
+          <Icon name="lucide:palette" class="h-5 w-5 text-brand-700" aria-hidden="true" />
+          <span class="text-sm font-semibold">One-of-a-kind design</span>
+        </div>
+        <div class="flex items-center gap-3 py-5 sm:justify-center sm:px-4">
+          <Icon name="lucide:messages-square" class="h-5 w-5 text-brand-700" aria-hidden="true" />
+          <span class="text-sm font-semibold">Personal consultation</span>
+        </div>
+        <div class="flex items-center gap-3 py-5 sm:justify-center sm:px-4">
+          <Icon name="lucide:wand-sparkles" class="h-5 w-5 text-brand-700" aria-hidden="true" />
+          <span class="text-sm font-semibold">Full-service floral care</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section-space bg-white">
+      <div class="site-shell grid gap-14 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-20">
+        <div>
+          <p class="eyebrow">It’s all about you</p>
+          <h2 class="section-title text-balance">Beyond the ordinary, never beyond reach.</h2>
+        </div>
+        <div class="border-l border-gold/60 pl-6 sm:pl-10">
+          <p class="font-display text-[clamp(1.75rem,3.2vw,2.8rem)] font-medium leading-[1.12] text-brand-950">
+            Luxury is not about excess. It is about feeling understood in every stem, color, and detail.
+          </p>
+          <p class="body-copy mt-6 max-w-2xl">
+            We begin by listening. Then our designers bring together seasonal flowers, expressive color, and a century of floral craft to create a celebration that feels unmistakably yours.
+          </p>
+          <a href="#process" class="text-link mt-7">
+            See how it comes together
+            <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="overflow-hidden bg-brand-950 text-white">
+      <div class="site-shell py-20 sm:py-24 lg:py-28">
+        <div class="grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
+          <div>
+            <p class="eyebrow !text-brand-200">Selected celebrations</p>
+            <h2 class="section-title !text-white text-balance">Beauty, with a point of view.</h2>
+          </div>
+          <p class="max-w-2xl text-base leading-7 text-brand-200 sm:text-lg sm:leading-8 lg:justify-self-end">
+            Romantic or modern, quiet or full of color—your flowers should set the tone without taking over the room.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-12 lg:grid-rows-2">
+          <figure class="col-span-2 overflow-hidden rounded-[7rem_7rem_1.5rem_1.5rem] bg-brand-900 lg:col-span-7 lg:row-span-2 lg:rounded-[12rem_12rem_2rem_2rem]">
+            <img
+              src="/images/weddings/reception-toast.webp"
+              alt="Guests toasting at a candlelit wedding table styled with flowers and greenery"
+              width="2400"
+              height="1589"
+              class="aspect-[5/4] h-full w-full object-cover transition duration-700 hover:scale-[1.02] lg:aspect-auto"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="overflow-hidden rounded-[1.25rem_4rem_1.25rem_1.25rem] bg-brand-900 lg:col-span-5 lg:rounded-[1.5rem_8rem_1.5rem_1.5rem]">
+            <img
+              src="/images/weddings/wedding-detail.webp"
+              alt="Garden-style bouquet with roses, calla lilies, and trailing greenery"
+              width="500"
+              height="500"
+              class="aspect-square h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="overflow-hidden rounded-[1.25rem_1.25rem_4rem_1.25rem] bg-brand-900 lg:col-span-5 lg:rounded-[1.5rem_1.5rem_8rem_1.5rem]">
+            <img
+              src="/images/weddings/groom-boutonniere.webp"
+              alt="Groom in a black tuxedo wearing a colorful rose boutonniere"
+              width="832"
+              height="832"
+              class="aspect-square h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section-space bg-[#f8f4ef]">
+      <div class="site-shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow justify-center before:hidden">Designed as one story</p>
+          <h2 class="section-title text-balance">From the flowers you carry to the room you share.</h2>
+          <p class="body-copy mx-auto mt-6 max-w-2xl">
+            Every element is considered together, so your wedding feels beautifully connected from first look to final toast.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {services.map((service) => (
+            <article class="group overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-soft)]">
+              <div class="aspect-[4/3] overflow-hidden bg-brand-100">
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  width="960"
+                  height="960"
+                  class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 sm:p-8">
+                <span class="text-xs font-semibold tracking-[0.2em] text-brand-500">{service.number}</span>
+                <h3 class="mt-4 text-3xl font-semibold">{service.title}</h3>
+                <p class="mt-4 text-sm leading-7 text-muted">{service.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section-space bg-white">
+      <div class="site-shell">
+        <div class="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+          <div class="lg:sticky lg:top-36 lg:self-start">
+            <p class="eyebrow">The experience</p>
+            <h2 class="section-title text-balance">A clear path to something extraordinary.</h2>
+            <p class="body-copy mt-6 max-w-md">
+              Collaborative and calm from the first conversation through installation day.
+            </p>
+            <a href={consultationUrl} class="btn btn-primary mt-8">Start the conversation</a>
+          </div>
+
+          <ol class="border-t border-brand-900/15">
+            {process.map((step) => (
+              <li class="grid gap-4 border-b border-brand-900/15 py-8 sm:grid-cols-[4rem_1fr] sm:gap-7 sm:py-10">
+                <span class="font-display text-4xl font-medium italic text-brand-200">{step.number}</span>
+                <div>
+                  <h3 class="text-3xl font-semibold">{step.title}</h3>
+                  <p class="mt-3 max-w-xl text-base leading-7 text-muted">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="overflow-hidden bg-blush">
+      <div class="grid lg:grid-cols-2">
+        <div class="relative min-h-[480px] overflow-hidden lg:min-h-[700px]">
+          <img
+            src="/images/weddings/hero-bridesmaids.webp"
+            alt="Bridesmaids carrying vibrant coordinated bouquets"
+            width="2400"
+            height="1600"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-950/35 via-transparent to-transparent"></div>
+        </div>
+        <div class="flex items-center px-6 py-20 sm:px-12 lg:px-16 xl:px-24">
+          <div class="max-w-xl">
+            <Icon name="lucide:flower-2" class="h-9 w-9 text-brand-700" aria-hidden="true" />
+            <p class="eyebrow mt-8">Inspired by nature, created with love</p>
+            <h2 class="section-title text-balance">Flowers become part of the memory.</h2>
+            <p class="body-copy mt-7">
+              We source for quality, design with intention, and care for every arrangement as if it were the only one in the room.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4 text-sm font-semibold text-brand-900">
+              <span class="flex items-center gap-2">
+                <Icon name="lucide:check" class="h-4 w-4 text-sage-600" aria-hidden="true" />
+                Custom floral direction
+              </span>
+              <span class="flex items-center gap-2">
+                <Icon name="lucide:check" class="h-4 w-4 text-sage-600" aria-hidden="true" />
+                Experienced local team
+              </span>
+              <span class="flex items-center gap-2">
+                <Icon name="lucide:check" class="h-4 w-4 text-sage-600" aria-hidden="true" />
+                Over a century of craft
+              </span>
+            </div>
+            <a href={phoneHref} class="text-link mt-9">
+              <Icon name="lucide:phone" class="h-4 w-4" aria-hidden="true" />
+              Talk with us at {phone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space bg-white">
+      <div class="site-shell grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">Questions, answered</p>
+          <h2 class="section-title text-balance">Before we begin.</h2>
+          <p class="body-copy mt-6 max-w-md">
+            Every celebration is different. These are a few helpful places to start.
+          </p>
+        </div>
+        <div class="border-t border-brand-900/15">
+          {faqs.map((faq) => (
+            <details class="group border-b border-brand-900/15">
+              <summary class="flex min-h-20 cursor-pointer list-none items-center justify-between gap-5 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <span class="font-display text-xl font-semibold text-brand-950 sm:text-2xl">{faq.question}</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-800">
+                  <Icon name="lucide:plus" class="h-4 w-4 transition group-open:rotate-45" aria-hidden="true" />
+                </span>
+              </summary>
+              <p class="max-w-2xl pb-7 pr-12 text-base leading-7 text-muted">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 pb-4 sm:px-6 sm:pb-6">
+      <div class="relative overflow-hidden rounded-[2rem] bg-brand-800 px-6 py-16 text-center text-white sm:rounded-[3rem] sm:px-10 sm:py-24">
+        <div class="grain absolute inset-0 opacity-20"></div>
+        <div class="absolute -left-20 -top-28 h-72 w-72 rounded-full border-[52px] border-white/5"></div>
+        <div class="absolute -bottom-36 -right-20 h-80 w-80 rounded-full border-[58px] border-white/5"></div>
+        <p class="relative text-xs font-semibold uppercase tracking-[0.24em] text-brand-200">Your vision starts here</p>
+        <h2 class="relative mx-auto mt-5 max-w-4xl font-display text-[clamp(2.8rem,6vw,5.5rem)] font-medium leading-[0.92] text-white">
+          Let’s create something unforgettable.
+        </h2>
+        <p class="relative mx-auto mt-6 max-w-xl text-base leading-7 text-brand-200 sm:text-lg">
+          Tell us about your celebration, and let our designers begin imagining the flowers with you.
+        </p>
+        <div class="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={consultationUrl} class="btn bg-white text-brand-900 hover:bg-brand-100">
+            Request a consultation
+            <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href={phoneHref} class="btn border border-white/30 text-white hover:bg-white/10">Call {phone}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-canvas">
+    <div class="site-shell py-16">
+      <div class="grid gap-10 border-b border-brand-900/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+        <div>
+          <a href="/" aria-label="Caruso Florist home">
+            <img
+              src="/caruso-florist-logo.png"
+              alt="Caruso Florist"
+              width="1368"
+              height="492"
+              class="w-[240px]"
+              loading="lazy"
+            />
+          </a>
+          <p class="mt-5 max-w-sm text-sm leading-6 text-muted">
+            Family and veteran owned since 1903. Custom wedding flowers designed with care in Washington, DC.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-900">Weddings</h2>
+          <ul class="mt-5 space-y-3 text-sm text-muted">
+            <li><a href="#experience" class="hover:text-brand-800">The Experience</a></li>
+            <li><a href="#services" class="hover:text-brand-800">What We Create</a></li>
+            <li><a href="#portfolio" class="hover:text-brand-800">Our Work</a></li>
+            <li><a href={consultationUrl} class="hover:text-brand-800">Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-900">Caruso</h2>
+          <ul class="mt-5 space-y-3 text-sm text-muted">
+            <li><a href="/" class="hover:text-brand-800">Flower Shop</a></li>
+            <li><a href={`${storeUrl}/about-us/`} class="hover:text-brand-800">Our Story</a></li>
+            <li><a href={`${storeUrl}/contact-us/`} class="hover:text-brand-800">Contact</a></li>
+            <li><a href={`${storeUrl}/delivery-policy/`} class="hover:text-brand-800">Delivery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-900">Visit us</h2>
+          <address class="mt-5 space-y-3 text-sm not-italic leading-6 text-muted">
+            <p>1717 M Street NW<br />Washington, DC 20036</p>
+            <p>
+              <a href={phoneHref} class="font-semibold text-brand-800 hover:underline">{phone}</a><br />
+              <a href="mailto:info@carusoflorist.net" class="hover:text-brand-800">info@carusoflorist.net</a>
+            </p>
+          </address>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 pt-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Caruso Florist & Flower Delivery. All rights reserved.</p>
+        <p>Family & Veteran Owned Since 1903</p>
+      </div>
+    </div>
+  </footer>
+</Layout>
