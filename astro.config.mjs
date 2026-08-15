@@ -8,7 +8,7 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://starhrc.com',
+  site: 'https://www.carusoflorist.net',
   output: 'static',
   adapter: vercel(),
   integrations: [
@@ -26,18 +26,17 @@ export default defineConfig({
   security: {
     csp: true,
   },
-  // Bricolage Grotesque: characterful display without the AI-default serif pairing.
-  // Hanken Grotesk: clean, readable body at small sizes.
+  // A romantic editorial serif paired with a crisp, highly legible sans.
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Bricolage Grotesque',
+      name: 'Cormorant Garamond',
       cssVariable: '--font-display',
-      weights: [600, 700],
+      weights: [500, 600, 700],
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Hanken Grotesk',
+      name: 'DM Sans',
       cssVariable: '--font-body',
       weights: [400, 500, 600],
     },

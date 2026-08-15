@@ -1,46 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand - premium hunter/forest green estate palette */
-  --color-brand-900: #0f2a1b; /* deepest hunter green - dark sections & headings */
-  --color-brand-800: #163d28; /* dark green */
-  --color-brand-700: #1e5235; /* primary green - links & secondary buttons */
-  --color-brand-500: #2e7d4f; /* mid green */
-  --color-brand-300: #9dbca8; /* sage - muted text on dark & borders */
-  --color-brand-50: #ecf3ee;  /* light green tint - hover surfaces */
+  --color-brand-950: #35102d;
+  --color-brand-900: #4a103c;
+  --color-brand-800: #64134f;
+  --color-brand-700: #7d1e63;
+  --color-brand-500: #a74d87;
+  --color-brand-200: #e7c8dd;
+  --color-brand-100: #f4e7ef;
+  --color-brand-50: #fbf4f8;
 
-  --color-accent: #c8951c;     /* warm gold - primary CTA */
-  --color-accent-600: #b3831a; /* gold hover */
-  --color-gold: #d4af37;       /* champagne gold - fine detail */
+  --color-sage-800: #3e4c3a;
+  --color-sage-600: #65745f;
+  --color-sage-400: #93a08c;
+  --color-sage-100: #e8ece5;
 
-  --color-ink: #1f2a24;     /* charcoal text */
-  --color-paper: #ffffff;   /* white cards */
-  --color-canvas: #faf8f3;  /* warm off-white page background */
-  --color-stone-100: #f4f1ea; /* warm stone - alt sections */
-  --color-stone-400: #5d635d; /* muted gray-green - secondary text */
+  --color-accent: #df775f;
+  --color-accent-dark: #c85d48;
+  --color-gold: #c6a15b;
+  --color-ink: #2d252b;
+  --color-muted: #70666d;
+  --color-paper: #ffffff;
+  --color-canvas: #fffaf5;
+  --color-blush: #f8eee9;
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 
-  --text-xs: 0.8125rem;
-  --text-sm: 1rem;
-  --text-base: 1.125rem;
-  --text-lg: 1.5rem;
-  --text-xl: 2rem;
-  --text-2xl: 2.75rem;
-  --text-3xl: 3.5rem;
-  --text-4xl: 4.25rem;
-
-  --radius-default: 14px;
-  --radius-lg: 22px;
-  --shadow-card: 0 1px 2px rgb(15 42 27 / 0.04), 0 10px 30px rgb(15 42 27 / 0.07);
-  --shadow-cta: 0 10px 28px rgb(200 149 28 / 0.28);
-  --shadow-soft: 0 1px 3px rgb(15 42 27 / 0.05);
+  --radius-default: 16px;
+  --radius-lg: 28px;
+  --shadow-card: 0 24px 70px rgb(70 16 57 / 0.09);
+  --shadow-soft: 0 10px 35px rgb(70 16 57 / 0.08);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body), system-ui, sans-serif;
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    color: var(--color-brand-950);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    color: white;
+    background: var(--color-brand-700);
+  }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,83 +77,75 @@
       transition-duration: 0.01ms !important;
     }
   }
-
-  body {
-    font-family: var(--font-body), system-ui, sans-serif;
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--color-ink);
-    background-color: var(--color-canvas);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display), system-ui, sans-serif;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--color-brand-900);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex min-h-12 min-w-11 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-200;
+  .site-shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
   }
 
-  .btn-primary {
-    @apply bg-accent text-brand-900 hover:bg-accent-600 shadow-[var(--shadow-cta)] hover:-translate-y-0.5;
-  }
-
-  .btn-secondary {
-    @apply border-2 border-brand-700 bg-transparent text-brand-700 hover:bg-brand-700 hover:text-paper;
-  }
-
-  .btn-ghost {
-    @apply text-brand-700 hover:bg-brand-50;
-  }
-
-  /* Signature roofline motif - subtle gable edge on key sections */
-  .roofline-top {
-    clip-path: polygon(0 2.5rem, 50% 0, 100% 2.5rem, 100% 100%, 0 100%);
-  }
-
-  .roofline-bottom {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 50% 100%, 0 calc(100% - 2.5rem));
-  }
-
-  .card {
-    @apply rounded-[var(--radius-lg)] border border-brand-900/5 bg-paper shadow-[var(--shadow-card)];
+  .section-space {
+    @apply py-20 sm:py-24 lg:py-32;
   }
 
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-700;
+    @apply mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-700;
   }
 
-  .prose-star {
-    @apply text-stone-400 leading-relaxed;
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-gold;
   }
 
-  .prose-star strong {
-    @apply text-ink font-semibold;
+  .display-title {
+    @apply text-[clamp(2.75rem,7vw,6.75rem)] font-medium leading-[0.88] text-brand-950;
+  }
+
+  .section-title {
+    @apply text-[clamp(2.4rem,5vw,4.6rem)] font-medium leading-[0.95] text-brand-950;
+  }
+
+  .body-copy {
+    @apply text-base leading-7 text-muted sm:text-lg sm:leading-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-brand-800 text-white shadow-[0_12px_30px_rgb(100_19_79_/_0.2)] hover:-translate-y-0.5 hover:bg-brand-900;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white shadow-[0_12px_30px_rgb(223_119_95_/_0.24)] hover:-translate-y-0.5 hover:bg-accent-dark;
+  }
+
+  .btn-secondary {
+    @apply border border-brand-800/25 bg-white/80 text-brand-800 hover:border-brand-800 hover:bg-brand-50;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline;
+  }
+
+  .petal-card {
+    border-radius: 1.5rem 1.5rem 6rem 1.5rem;
+    @apply overflow-hidden bg-white shadow-[var(--shadow-card)];
   }
 }
 
 @layer utilities {
-  .text-display {
-    font-family: var(--font-display), system-ui, sans-serif;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
   }
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgb(100 19 79 / 0.08) 0.65px, transparent 0.65px);
+    background-size: 7px 7px;
   }
 }

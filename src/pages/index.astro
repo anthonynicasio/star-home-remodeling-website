@@ -1,241 +1,437 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import PromoBar from '../components/PromoBar.astro';
-import Hero from '../components/Hero.astro';
-import Section from '../components/Section.astro';
-import TrustBar from '../components/TrustBar.astro';
-import HomeUpgrades from '../components/HomeUpgrades.astro';
-import TrustPillars from '../components/TrustPillars.astro';
-import GalleryPreview from '../components/GalleryPreview.astro';
-import StarRating from '../components/StarRating.astro';
-import TestimonialCarousel from '../components/TestimonialCarousel.astro';
-import FinancingBanner from '../components/FinancingBanner.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
-import ServiceAreaBlock from '../components/ServiceAreaBlock.astro';
-import FinalCta from '../components/FinalCta.astro';
 import Schema from '../components/seo/Schema.astro';
 import { Icon } from 'astro-icon/components';
-import { siteConfig } from '../lib/site-config';
-import { heroImage } from '../lib/services';
-import { getCollection } from 'astro:content';
 
-const reviews = await getCollection('reviews');
-// Cap to 6 so the 3-column grid always fills evenly (2 full rows).
-const featuredReviews = reviews
-  .filter((r) => r.data.featured)
-  .slice(0, 6)
-  .map((r) => ({
-    quote: r.data.quote,
-    author: r.data.author,
-    location: r.data.location,
-  }));
+const storeUrl = 'https://www.carusoflorist.net';
+const phone = '(202) 223-3816';
+const phoneHref = 'tel:+12022233816';
 
-const pageTitle = 'Star Home Remodeling | Roofing, Siding & Windows in the DMV';
-const pageDescription =
-  'Upgrade your home with Star Home Remodeling. Roofing, siding, windows, doors, and exterior remodeling services for homeowners across the DMV. Request a free quote today.';
+const categories = [
+  {
+    title: 'Best Sellers',
+    subtitle: 'The arrangements DC loves most',
+    image: '/images/florist-best-sellers-crop.webp',
+    href: `${storeUrl}/best-sellers/cat2200002`,
+  },
+  {
+    title: 'Birthday',
+    subtitle: 'Colorful blooms for their day',
+    image: '/images/florist-birthday-flowers-crop.webp',
+    href: `${storeUrl}/birthday/cat210008`,
+  },
+  {
+    title: 'Roses',
+    subtitle: 'A classic, beautifully reimagined',
+    image: '/images/florist-roses-crop.webp',
+    href: `${storeUrl}/roses/cat2200004`,
+  },
+  {
+    title: 'Get Well',
+    subtitle: 'A little sunshine, delivered',
+    image: '/images/florist-get-well-flowers-crop.webp',
+    href: `${storeUrl}/get-well/cat2210009`,
+  },
+];
+
+const products = [
+  {
+    name: 'Love You to the Moon',
+    price: '$169.99',
+    image: '/images/florist-best-sellers-crop.webp',
+  },
+  {
+    name: 'Beautiful in Blue',
+    price: '$139.99',
+    image: '/images/florist-birthday-flowers-crop.webp',
+  },
+  {
+    name: 'Brighten Your Day',
+    price: '$119.99',
+    image: '/images/florist-get-well-flowers-crop.webp',
+  },
+  {
+    name: "Designer’s Choice — Bright & Bold",
+    price: '$99.99',
+    image: '/images/florist-roses-crop.webp',
+  },
+];
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'RoofingContractor',
-  name: siteConfig.name,
-  description: pageDescription,
-  url: siteConfig.url,
-  telephone: siteConfig.phone.primary,
-  email: siteConfig.email,
+  '@type': 'Florist',
+  name: 'Caruso Florist & Flower Delivery',
+  image: `${storeUrl}/caruso-florist-logo.png`,
+  url: storeUrl,
+  telephone: '+1-202-223-3816',
+  email: 'info@carusoflorist.net',
+  foundingDate: '1903',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: siteConfig.address.city,
-    addressRegion: siteConfig.address.state,
-    addressCountry: siteConfig.address.country,
+    streetAddress: '1717 M Street NW',
+    addressLocality: 'Washington',
+    addressRegion: 'DC',
+    postalCode: '20036',
+    addressCountry: 'US',
   },
-  areaServed: siteConfig.serviceArea.map((city) => ({ '@type': 'City', name: city })),
+  areaServed: {
+    '@type': 'City',
+    name: 'Washington, DC',
+  },
   priceRange: '$$',
-  sameAs: [siteConfig.social.facebook].filter(Boolean),
-  ...(reviews.length > 0 && {
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      bestRating: '5',
-      reviewCount: String(reviews.length),
-    },
-    review: reviews.slice(0, 6).map((r) => ({
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      author: { '@type': 'Person', name: r.data.author },
-      reviewBody: r.data.quote,
-    })),
-  }),
 };
 ---
 
-<Layout title={pageTitle} description={pageDescription}>
-  <PromoBar slot="promo" />
-  <Header slot="header" />
-  <Footer slot="footer" />
-
+<Layout
+  title="Washington DC Florist & Same-Day Flower Delivery | Caruso Florist"
+  description="Handcrafted flowers for every moment, with dependable same-day delivery across Washington, DC. Family and veteran owned since 1903."
+>
   <Schema schema={localBusinessSchema} />
 
-  <Hero
-    eyebrow="Trusted DMV home remodeling"
-    title="Premium home remodeling for the DMV. Beautiful results, zero stress."
-    subtitle="Star Home Remodeling helps DMV homeowners improve their roofing, siding, windows, and exterior spaces with clean communication, reliable crews, and high-quality workmanship from estimate to final walkthrough."
-    bullets={[
-      'Licensed & insured',
-      'Free estimates',
-      'Local DMV remodeling experts',
-      'Roofing, siding & windows',
-      'Financing options available',
-    ]}
-    image={heroImage}
-    imageAlt="Beautiful finished suburban home exterior remodeled by Star Home Remodeling in the DMV"
-  />
+  <div class="bg-brand-900 text-white">
+    <div class="site-shell flex min-h-10 items-center justify-center gap-3 py-2 text-center text-xs font-medium sm:text-sm">
+      <Icon name="lucide:truck" class="h-4 w-4 text-brand-200" aria-hidden="true" />
+      <span>Same-day delivery available across Washington, DC</span>
+      <a href={storeUrl} class="hidden font-semibold underline underline-offset-4 hover:text-brand-200 sm:inline">Shop now</a>
+    </div>
+  </div>
 
-  <TrustBar />
-
-  <!-- Featured upgrades: bathroom, windows, doors, flooring -->
-  <Section variant="stone" roofline="top">
-    <div class="max-w-2xl">
-      <p class="eyebrow">Room by room</p>
-      <h2 class="text-display mt-3 text-2xl font-bold sm:text-3xl">
-        Upgrades for every part of your home
-      </h2>
-      <p class="prose-star mt-4">
-        Beyond the exterior, we help DMV homeowners refresh the spaces they live in every day — with
-        the same clean process and finished-result quality.
-      </p>
-    </div>
-    <div class="mt-14">
-      <HomeUpgrades />
-    </div>
-  </Section>
-
-  <!-- The Star Difference -->
-  <Section roofline="top">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow">The Star difference</p>
-      <h2 class="text-display mt-3 text-2xl font-bold sm:text-3xl">
-        Why homeowners choose Star Home Remodeling
-      </h2>
-      <p class="prose-star mt-4">
-        Remodeling shouldn't feel chaotic. We keep the process clear, organized, and focused on
-        results you'll actually love living with.
-      </p>
-    </div>
-    <div class="mt-14">
-      <TrustPillars
-        title=""
-        pillars={[
-          {
-            icon: 'lucide:badge-check',
-            title: 'Exact-price estimates',
-            description: 'Your project price is set in writing before work begins — no surprise add-ons.',
-          },
-          {
-            icon: 'lucide:shield-check',
-            title: 'Licensed & insured crews',
-            description: 'Vetted local installers who respect your home, your time, and your property.',
-          },
-          {
-            icon: 'lucide:sparkles',
-            title: 'Clean job sites',
-            description: 'We protect your landscaping and haul away debris — we leave it better than we found it.',
-          },
-          {
-            icon: 'lucide:message-circle',
-            title: 'Clear communication',
-            description: 'You always know the schedule, the scope, and what happens next. No guessing.',
-          },
-          {
-            icon: 'lucide:gem',
-            title: 'Premium materials',
-            description: 'Manufacturer-backed products chosen to hold up to Mid-Atlantic weather.',
-          },
-          {
-            icon: 'lucide:map-pin',
-            title: 'Local DMV experience',
-            description: 'We know the homes, the permits, and the weather across Northern Virginia, DC, and Maryland.',
-          },
-        ]}
-      />
-    </div>
-  </Section>
-
-  <!-- Project gallery -->
-  <Section variant="stone">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Recent work</p>
-        <h2 class="text-display mt-3 text-2xl font-bold sm:text-3xl">
-          See what a better exterior can do
-        </h2>
-        <p class="prose-star mt-4">
-          Real roofing, siding, window, and door projects completed for homeowners around the DMV.
-        </p>
-      </div>
-      <a href="/gallery" class="btn btn-secondary shrink-0">View Project Gallery</a>
-    </div>
-    <div class="mt-12">
-      <GalleryPreview />
-    </div>
-  </Section>
-
-  <!-- Testimonials -->
-  <Section>
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow">Homeowner reviews</p>
-      <h2 class="text-display mt-3 text-2xl font-bold sm:text-3xl">What DMV homeowners say</h2>
-      <div class="mt-4 flex items-center justify-center gap-2">
-        <StarRating size="h-5 w-5" />
-        <span class="text-sm font-semibold text-brand-900">5.0 · Verified Google reviews</span>
-      </div>
-    </div>
-    {featuredReviews.length > 0 ? (
-      <div class="mt-12">
-        <TestimonialCarousel reviews={featuredReviews} />
-      </div>
-    ) : (
-      <p class="mt-10 text-center text-stone-400">Customer testimonials coming soon.</p>
-    )}
-    <div class="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <a href="/reviews" class="btn btn-secondary">Read More Reviews</a>
-      <a href="/contact" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-accent">
-        <Icon name="lucide:star" class="h-4 w-4" aria-hidden="true" />
-        Recently worked with us? We'd love your feedback
+  <header class="sticky top-0 z-50 border-b border-brand-900/10 bg-canvas/95 backdrop-blur-xl">
+    <div class="site-shell flex h-[82px] items-center justify-between gap-5 lg:h-[96px]">
+      <a href="/" class="shrink-0" aria-label="Caruso Florist home">
+        <img
+          src="/caruso-florist-logo.png"
+          alt="Caruso Florist and Flower Delivery — Family and Veteran Owned since 1903"
+          width="1368"
+          height="492"
+          class="h-auto w-[184px] sm:w-[220px] lg:w-[250px]"
+        />
       </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <a href={`${storeUrl}/best-sellers/cat2200002`} class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Best Sellers</a>
+        <a href={`${storeUrl}/birthday/cat210008`} class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Birthday</a>
+        <a href={`${storeUrl}/roses/cat2200004`} class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Roses</a>
+        <a href={`${storeUrl}/sympathy`} class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Sympathy</a>
+        <a href="#our-story" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Our Story</a>
+      </nav>
+
+      <div class="hidden items-center gap-2 lg:flex">
+        <a href={phoneHref} class="btn px-4 text-brand-800" aria-label={`Call Caruso Florist at ${phone}`}>
+          <Icon name="lucide:phone" class="h-4 w-4" aria-hidden="true" />
+          {phone}
+        </a>
+        <a href={storeUrl} class="btn btn-primary">Shop flowers</a>
+      </div>
+
+      <details class="group relative lg:hidden">
+        <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-brand-900/15 bg-white text-brand-900 [&::-webkit-details-marker]:hidden">
+          <span class="sr-only">Open menu</span>
+          <Icon name="lucide:menu" class="h-5 w-5 group-open:hidden" aria-hidden="true" />
+          <Icon name="lucide:x" class="hidden h-5 w-5 group-open:block" aria-hidden="true" />
+        </summary>
+        <nav class="absolute right-0 top-14 w-[min(21rem,calc(100vw-2rem))] rounded-3xl border border-brand-900/10 bg-white p-4 shadow-[var(--shadow-card)]" aria-label="Mobile navigation">
+          <a href={`${storeUrl}/best-sellers/cat2200002`} class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Best Sellers</a>
+          <a href={`${storeUrl}/birthday/cat210008`} class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Birthday Flowers</a>
+          <a href={`${storeUrl}/roses/cat2200004`} class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Roses</a>
+          <a href={`${storeUrl}/sympathy`} class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Sympathy</a>
+          <a href="#our-story" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Our Story</a>
+          <div class="mt-3 grid gap-2 border-t border-brand-900/10 pt-4">
+            <a href={phoneHref} class="btn btn-secondary w-full">
+              <Icon name="lucide:phone" class="h-4 w-4" aria-hidden="true" />
+              {phone}
+            </a>
+            <a href={storeUrl} class="btn btn-primary w-full">Shop flowers</a>
+          </div>
+        </nav>
+      </details>
     </div>
-  </Section>
+  </header>
 
-  <FinancingBanner />
+  <main>
+    <section class="relative overflow-hidden bg-[linear-gradient(115deg,#fffaf5_0%,#fbf4f8_52%,#f4e7ef_100%)]">
+      <div class="grain absolute inset-0 opacity-40"></div>
+      <div class="absolute -right-40 -top-48 h-[34rem] w-[34rem] rounded-full border-[80px] border-white/40"></div>
+      <div class="site-shell relative grid min-h-[720px] items-center gap-16 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Washington, DC · Since 1903</p>
+          <h1 class="display-title text-balance">
+            Flowers that say
+            <span class="italic text-brand-700">everything.</span>
+          </h1>
+          <p class="body-copy mt-8 max-w-xl">
+            Designed by hand, made with the freshest blooms, and delivered with care. For the big
+            moments, the quiet ones, and every reason in between.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={`${storeUrl}/best-sellers/cat2200002`} class="btn btn-primary">
+              Shop best sellers
+              <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href={phoneHref} class="btn btn-secondary">
+              <Icon name="lucide:phone" class="h-4 w-4" aria-hidden="true" />
+              Order by phone
+            </a>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+            <span class="flex items-center gap-2"><Icon name="lucide:check" class="h-4 w-4 text-sage-600" />Same-day delivery</span>
+            <span class="flex items-center gap-2"><Icon name="lucide:check" class="h-4 w-4 text-sage-600" />Handcrafted in DC</span>
+            <span class="flex items-center gap-2"><Icon name="lucide:check" class="h-4 w-4 text-sage-600" />100% satisfaction</span>
+          </div>
+        </div>
 
-  <!-- Process -->
-  <Section>
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow">How it works</p>
-      <h2 class="text-display mt-3 text-2xl font-bold sm:text-3xl">A clear, no-pressure process</h2>
-      <p class="prose-star mt-4">
-        From your first quote to the final walkthrough, you'll always know what's happening and what
-        comes next.
-      </p>
+        <div class="relative mx-auto w-full max-w-[520px] lg:mr-0">
+          <div class="absolute -left-6 -top-7 h-28 w-28 rounded-full bg-accent/20 blur-sm sm:-left-12 sm:h-40 sm:w-40"></div>
+          <div class="relative overflow-hidden rounded-[10rem_10rem_2rem_2rem] border-[10px] border-white bg-white shadow-[0_35px_90px_rgb(100_19_79_/_0.18)] sm:border-[14px]">
+            <img
+              src="/images/florist-best-sellers-crop.webp"
+              alt="Elegant arrangement of pink roses and white lilies"
+              width="1000"
+              height="1100"
+              class="aspect-[4/5] h-full w-full object-cover"
+              loading="eager"
+            />
+          </div>
+          <div class="absolute -bottom-7 -left-3 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[var(--shadow-soft)] sm:-left-10 sm:p-5">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-sage-100 text-sage-800">
+              <Icon name="lucide:flower-2" class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span>
+              <strong class="block font-display text-xl font-semibold text-brand-950">Made fresh</strong>
+              <span class="text-xs text-muted">by local floral designers</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-brand-900/10 bg-white">
+      <div class="site-shell grid divide-y divide-brand-900/10 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="flex items-center gap-3 py-5 sm:justify-center">
+          <Icon name="lucide:truck" class="h-5 w-5 text-brand-700" aria-hidden="true" />
+          <span class="text-sm font-semibold">Same-day DC delivery</span>
+        </div>
+        <div class="flex items-center gap-3 py-5 sm:justify-center">
+          <Icon name="lucide:heart-handshake" class="h-5 w-5 text-brand-700" aria-hidden="true" />
+          <span class="text-sm font-semibold">Family & veteran owned</span>
+        </div>
+        <div class="flex items-center gap-3 py-5 sm:justify-center">
+          <Icon name="lucide:sprout" class="h-5 w-5 text-brand-700" aria-hidden="true" />
+          <span class="text-sm font-semibold">Freshness guaranteed</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section-space">
+      <div class="site-shell">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Shop by moment</p>
+            <h2 class="section-title text-balance">There’s always a reason for flowers.</h2>
+          </div>
+          <a href={storeUrl} class="text-link shrink-0">
+            View all flowers
+            <Icon name="lucide:arrow-right" class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {categories.map((category) => (
+            <a href={category.href} class="group petal-card">
+              <div class="aspect-[4/5] overflow-hidden bg-brand-50">
+                <img
+                  src={category.image}
+                  alt=""
+                  width="1000"
+                  height="1100"
+                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-4 sm:p-6">
+                <h3 class="text-2xl font-semibold sm:text-3xl">{category.title}</h3>
+                <p class="mt-1 hidden text-sm text-muted sm:block">{category.subtitle}</p>
+                <span class="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-700">
+                  Shop now
+                  <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="our-story" class="overflow-hidden bg-brand-950 text-white">
+      <div class="grid lg:grid-cols-2">
+        <div class="relative min-h-[460px] bg-brand-50 lg:min-h-[680px]">
+          <img
+            src="/images/florist-birthday-flowers-crop.webp"
+            alt="Purple and green floral arrangement handcrafted by a florist"
+            width="1000"
+            height="1100"
+            class="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-950/35 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 rounded-full bg-white/95 px-5 py-3 text-sm font-semibold text-brand-900 shadow-lg sm:bottom-10 sm:left-10">
+            Four generations of floral craft
+          </div>
+        </div>
+        <div class="flex items-center px-6 py-20 sm:px-12 lg:px-16 xl:px-24">
+          <div class="max-w-xl">
+            <p class="eyebrow !text-brand-200">Our story</p>
+            <h2 class="section-title !text-white text-balance">A DC tradition, blooming since 1903.</h2>
+            <p class="mt-7 text-base leading-8 text-brand-200 sm:text-lg">
+              Caruso Florist is a family and veteran-owned flower shop in the heart of Washington.
+              For four generations, our designers have helped neighbors celebrate, comfort, thank,
+              remember, and connect through flowers.
+            </p>
+            <p class="mt-5 text-base leading-8 text-brand-200 sm:text-lg">
+              Every arrangement is composed by hand at our M Street shop and delivered with the
+              care your moment deserves.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-4">
+              <a href={`${storeUrl}/about-us/`} class="btn bg-white text-brand-900 hover:bg-brand-100">Meet Caruso Florist</a>
+              <a href="https://maps.google.com/?q=1717+M+Street+NW+Washington+DC+20036" class="btn border border-white/30 text-white hover:bg-white/10">
+                <Icon name="lucide:map-pin" class="h-4 w-4" aria-hidden="true" />
+                Visit the shop
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space bg-blush">
+      <div class="site-shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow justify-center before:hidden">Fresh from our designers</p>
+          <h2 class="section-title text-balance">Flowers worth remembering.</h2>
+          <p class="body-copy mx-auto mt-5 max-w-2xl">
+            Timeless favorites and seasonal designs, arranged fresh and ready to make someone’s day.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {products.map((product, index) => (
+            <a href={`${storeUrl}/best-sellers/cat2200002`} class="group overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-soft)]">
+              <div class="relative aspect-square overflow-hidden bg-white">
+                {index === 0 && <span class="absolute left-3 top-3 z-10 rounded-full bg-brand-800 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-white">Most loved</span>}
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  width="1000"
+                  height="1100"
+                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-4 sm:p-5">
+                <h3 class="min-h-12 text-lg font-semibold leading-tight sm:text-2xl">{product.name}</h3>
+                <div class="mt-4 flex items-center justify-between gap-3">
+                  <span class="text-sm font-semibold text-brand-800">{product.price}</span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-800 transition group-hover:bg-brand-800 group-hover:text-white">
+                    <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href={`${storeUrl}/best-sellers/cat2200002`} class="btn btn-primary">Shop all best sellers</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="site-shell">
+        <div class="grid gap-14 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+          <div>
+            <p class="eyebrow">Made easy</p>
+            <h2 class="section-title text-balance">Your thoughtful gesture, delivered.</h2>
+            <p class="body-copy mt-6 max-w-lg">
+              Choose their favorite, add a personal note, and let our local team handle the rest.
+            </p>
+            <a href={storeUrl} class="btn btn-accent mt-8">Send flowers today</a>
+          </div>
+          <ol class="grid gap-4 sm:grid-cols-3">
+            {[
+              ['01', 'Choose a design', 'Browse fresh flowers for every occasion and sentiment.'],
+              ['02', 'Make it personal', 'Add your message, delivery details, and special touches.'],
+              ['03', 'We deliver joy', 'Our local team hand-delivers every arrangement with care.'],
+            ].map(([number, title, description]) => (
+              <li class="rounded-3xl border border-brand-900/10 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-7">
+                <span class="font-display text-4xl font-semibold italic text-brand-200">{number}</span>
+                <h3 class="mt-8 text-2xl font-semibold">{title}</h3>
+                <p class="mt-3 text-sm leading-6 text-muted">{description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 pb-4 sm:px-6 sm:pb-6">
+      <div class="relative overflow-hidden rounded-[2rem] bg-brand-800 px-6 py-16 text-center text-white sm:rounded-[3rem] sm:px-10 sm:py-20">
+        <div class="grain absolute inset-0 opacity-20"></div>
+        <Icon name="lucide:flower-2" class="relative mx-auto h-9 w-9 text-brand-200" aria-hidden="true" />
+        <h2 class="relative mx-auto mt-5 max-w-3xl font-display text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.95] text-white">
+          Make today feel special.
+        </h2>
+        <p class="relative mx-auto mt-5 max-w-xl text-base leading-7 text-brand-200 sm:text-lg">
+          Fresh flowers, designed in Washington and delivered right to their door.
+        </p>
+        <div class="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={storeUrl} class="btn bg-white text-brand-900 hover:bg-brand-100">Shop flowers</a>
+          <a href={phoneHref} class="btn border border-white/30 text-white hover:bg-white/10">Call {phone}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-canvas">
+    <div class="site-shell py-16">
+      <div class="grid gap-10 border-b border-brand-900/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+        <div>
+          <img src="/caruso-florist-logo.png" alt="Caruso Florist" width="1368" height="492" class="w-[240px]" loading="lazy" />
+          <p class="mt-5 max-w-sm text-sm leading-6 text-muted">
+            Family and veteran owned since 1903. Handcrafted flowers and dependable same-day delivery across Washington, DC.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-900">Shop</h2>
+          <ul class="mt-5 space-y-3 text-sm text-muted">
+            <li><a href={`${storeUrl}/best-sellers/cat2200002`} class="hover:text-brand-800">Best Sellers</a></li>
+            <li><a href={`${storeUrl}/birthday/cat210008`} class="hover:text-brand-800">Birthday</a></li>
+            <li><a href={`${storeUrl}/roses/cat2200004`} class="hover:text-brand-800">Roses</a></li>
+            <li><a href={`${storeUrl}/sympathy`} class="hover:text-brand-800">Sympathy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-900">Caruso</h2>
+          <ul class="mt-5 space-y-3 text-sm text-muted">
+            <li><a href={`${storeUrl}/about-us/`} class="hover:text-brand-800">Our Story</a></li>
+            <li><a href="https://carusoflorist.weddingflorals.net/" class="hover:text-brand-800">Weddings</a></li>
+            <li><a href={`${storeUrl}/contact-us/`} class="hover:text-brand-800">Contact</a></li>
+            <li><a href={`${storeUrl}/delivery-policy/`} class="hover:text-brand-800">Delivery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-900">Visit us</h2>
+          <address class="mt-5 space-y-3 text-sm not-italic leading-6 text-muted">
+            <p>1717 M Street NW<br />Washington, DC 20036</p>
+            <p><a href={phoneHref} class="font-semibold text-brand-800 hover:underline">{phone}</a><br /><a href="mailto:info@carusoflorist.net" class="hover:text-brand-800">info@carusoflorist.net</a></p>
+            <p>Open daily for flowers & delivery</p>
+          </address>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 pt-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Caruso Florist & Flower Delivery. All rights reserved.</p>
+        <p>Family & Veteran Owned Since 1903</p>
+      </div>
     </div>
-    <div class="mt-14">
-      <ProcessSteps
-        title=""
-        steps={[
-          { title: 'Request your free quote', description: 'Tell us about your project online or by phone — no pressure, no obligation.' },
-          { title: 'Review your options', description: 'We assess your home honestly and give you a clear, written estimate.' },
-          { title: 'Schedule the work', description: 'We lock the scope and price, then plan an install date that fits your life.' },
-          { title: 'Final walkthrough', description: 'Our local crew completes the work cleanly and we review the finished result together.' },
-        ]}
-      />
-    </div>
-  </Section>
-
-  <!-- Service area -->
-  <Section variant="stone">
-    <ServiceAreaBlock />
-  </Section>
-
-  <FinalCta />
+  </footer>
 </Layout>
