@@ -35,6 +35,156 @@ const services = [
   },
 ];
 
+const bouquetGallery = [
+  {
+    src: '/images/weddings/galleries/bouquets/01-bright-summer.webp',
+    alt: 'Bridesmaids carrying coordinated bright summer bouquets',
+    width: 500,
+    height: 333,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/02-white-pink-yellow.webp',
+    alt: 'Bride holding a rounded bouquet of pink, yellow, and white roses',
+    width: 500,
+    height: 750,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/03-classic.webp',
+    alt: 'Colorful bridal bouquet with orange, pink, and white roses',
+    width: 500,
+    height: 750,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/04-romantic.webp',
+    alt: 'Romantic ivory rose bouquet with soft gray foliage',
+    width: 500,
+    height: 756,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/05-bright.webp',
+    alt: 'Vibrant rounded bouquet of pink and orange flowers',
+    width: 500,
+    height: 446,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/06-unique.webp',
+    alt: 'Sculptural bouquet with burgundy flowers, anthurium, and trailing greenery',
+    width: 500,
+    height: 794,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/07-organic.webp',
+    alt: 'Loose organic bridal bouquet with garden roses and greenery',
+    width: 500,
+    height: 588,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/08-beautiful.webp',
+    alt: 'White rose bouquet accented with purple orchids',
+    width: 500,
+    height: 750,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/09-peony.webp',
+    alt: 'Seasonal pink peony bridal bouquet',
+    width: 500,
+    height: 549,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/10-bridal.webp',
+    alt: 'Bride carrying a white garden rose bouquet',
+    width: 500,
+    height: 773,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/11-waterfall.webp',
+    alt: 'Cascading white rose bouquet with long greenery',
+    width: 500,
+    height: 700,
+  },
+  {
+    src: '/images/weddings/galleries/bouquets/12-blue.webp',
+    alt: 'White hydrangea bouquet with blue thistle and ribbon',
+    width: 500,
+    height: 358,
+  },
+];
+
+const ceremonyReceptionGallery = [
+  {
+    src: '/images/weddings/galleries/ceremony-reception/01-bright-reception.webp',
+    alt: 'Bright rose reception centerpiece in a gold compote',
+    width: 500,
+    height: 333,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/02-detail-51.webp',
+    alt: 'Garden rose reception arrangement in vivid summer colors',
+    width: 500,
+    height: 750,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/03-reception-flowers.webp',
+    alt: 'Reception room with floral centerpieces and warm string lights',
+    width: 500,
+    height: 750,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/04-tablescape.webp',
+    alt: 'Candlelit round reception table with a low floral centerpiece',
+    width: 500,
+    height: 750,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/05-outdoor.webp',
+    alt: 'Tall colorful floral urn welcoming guests to an outdoor venue',
+    width: 500,
+    height: 667,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/06-centerpiece.webp',
+    alt: 'Blue floral centerpiece glowing among glass candleholders',
+    width: 500,
+    height: 753,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/07-white-reception.webp',
+    alt: 'Elegant white reception tablescape with a classic floral arrangement',
+    width: 500,
+    height: 667,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/08-aisle.webp',
+    alt: 'Wedding aisle chair decorated with white flowers and scattered rose petals',
+    width: 500,
+    height: 744,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/09-beach.webp',
+    alt: 'Flower-covered ceremony arch overlooking the water',
+    width: 500,
+    height: 333,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/10-cake.webp',
+    alt: 'Tiered wedding cake decorated with purple flowers',
+    width: 500,
+    height: 358,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/11-elegant-reception.webp',
+    alt: 'Tall purple and green floral arrangement for an elegant reception',
+    width: 500,
+    height: 700,
+  },
+  {
+    src: '/images/weddings/galleries/ceremony-reception/12-chuppah.webp',
+    alt: 'Outdoor wedding chuppah finished with flowers and soft white draping',
+    width: 500,
+    height: 667,
+  },
+];
+
 const process = [
   {
     number: '01',
@@ -144,7 +294,7 @@ const weddingServiceSchema = {
       <nav class="hidden items-center gap-1 lg:flex" aria-label="Wedding page navigation">
         <a href="#experience" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">The experience</a>
         <a href="#services" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">What we create</a>
-        <a href="#portfolio" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Our work</a>
+        <a href="#galleries" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Galleries</a>
         <a href="#process" class="rounded-full px-4 py-2 text-sm font-medium hover:bg-brand-100">Process</a>
       </nav>
 
@@ -167,7 +317,7 @@ const weddingServiceSchema = {
         >
           <a href="#experience" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">The experience</a>
           <a href="#services" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">What we create</a>
-          <a href="#portfolio" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Our work</a>
+          <a href="#galleries" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Galleries</a>
           <a href="#process" class="block rounded-2xl px-4 py-3 font-medium hover:bg-brand-50">Our process</a>
           <div class="mt-3 grid gap-2 border-t border-brand-900/10 pt-4">
             <a href={consultationUrl} class="btn btn-primary w-full">Request a consultation</a>
@@ -197,7 +347,7 @@ const weddingServiceSchema = {
                 Begin your consultation
                 <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="#portfolio" class="btn btn-secondary">Explore our work</a>
+              <a href="#galleries" class="btn btn-secondary">Explore the galleries</a>
             </div>
             <p class="mt-7 flex items-center gap-2 text-sm text-muted">
               <Icon name="lucide:map-pin" class="h-4 w-4 text-brand-700" aria-hidden="true" />
@@ -316,6 +466,134 @@ const weddingServiceSchema = {
             />
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section id="galleries" class="section-space bg-white">
+      <div class="site-shell">
+        <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+          <div>
+            <p class="eyebrow">The galleries</p>
+            <h2 class="section-title text-balance">Real flowers. Real celebrations.</h2>
+          </div>
+          <div class="lg:justify-self-end">
+            <p class="body-copy max-w-2xl">
+              Explore a selection from Caruso’s wedding archive, from the flowers held close to the designs that transform an entire room.
+            </p>
+            <nav class="mt-6 flex flex-wrap gap-3" aria-label="Wedding gallery categories">
+              <a href="#bouquet-gallery" class="btn btn-secondary">
+                Bouquets
+                <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#ceremony-reception-gallery" class="btn btn-secondary">
+                Ceremony & reception
+                <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <article id="bouquet-gallery" class="scroll-mt-32 pt-16 sm:pt-20">
+          <div class="mb-8 flex flex-col gap-4 border-t border-brand-900/15 pt-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600">Gallery one</p>
+              <h3 class="mt-3 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-none text-brand-950">
+                Bouquets & personal flowers
+              </h3>
+            </div>
+            <div class="sm:text-right">
+              <p class="max-w-md text-sm leading-6 text-muted">
+                Hand-tied, cascading, quiet, or vivid—designed to make a statement that feels like you.
+              </p>
+              <a
+                href="https://carusoflorist.weddingflorals.net/bouquets/"
+                target="_blank"
+                rel="noreferrer"
+                class="text-link mt-3"
+              >
+                View the full bouquet archive
+                <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div class="columns-2 gap-3 sm:gap-5 lg:columns-4">
+            {bouquetGallery.map((image, index) => (
+              <figure class="group mb-3 break-inside-avoid overflow-hidden rounded-[1.25rem] bg-brand-50 sm:mb-5 sm:rounded-[1.75rem]">
+                <a
+                  href={image.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="relative block focus-visible:outline-offset-[-4px]"
+                  aria-label={`Open bouquet gallery image ${index + 1} of ${bouquetGallery.length}`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    class="h-auto w-full transition duration-700 group-hover:scale-[1.025]"
+                    loading="lazy"
+                  />
+                  <span class="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white/95 text-brand-800 opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <Icon name="lucide:expand" class="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </a>
+              </figure>
+            ))}
+          </div>
+        </article>
+
+        <article id="ceremony-reception-gallery" class="scroll-mt-32 pt-20 sm:pt-28">
+          <div class="mb-8 flex flex-col gap-4 border-t border-brand-900/15 pt-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600">Gallery two</p>
+              <h3 class="mt-3 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-none text-brand-950">
+                Ceremony & reception
+              </h3>
+            </div>
+            <div class="sm:text-right">
+              <p class="max-w-md text-sm leading-6 text-muted">
+                Aisles, tablescapes, arches, and floral focal points that bring the whole celebration together.
+              </p>
+              <a
+                href="https://carusoflorist.weddingflorals.net/ceremony-reception/"
+                target="_blank"
+                rel="noreferrer"
+                class="text-link mt-3"
+              >
+                View the full ceremony & reception archive
+                <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div class="columns-2 gap-3 sm:gap-5 lg:columns-4">
+            {ceremonyReceptionGallery.map((image, index) => (
+              <figure class="group mb-3 break-inside-avoid overflow-hidden rounded-[1.25rem] bg-brand-50 sm:mb-5 sm:rounded-[1.75rem]">
+                <a
+                  href={image.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="relative block focus-visible:outline-offset-[-4px]"
+                  aria-label={`Open ceremony and reception gallery image ${index + 1} of ${ceremonyReceptionGallery.length}`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    class="h-auto w-full transition duration-700 group-hover:scale-[1.025]"
+                    loading="lazy"
+                  />
+                  <span class="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white/95 text-brand-800 opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <Icon name="lucide:expand" class="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </a>
+              </figure>
+            ))}
+          </div>
+        </article>
       </div>
     </section>
 
@@ -495,7 +773,7 @@ const weddingServiceSchema = {
           <ul class="mt-5 space-y-3 text-sm text-muted">
             <li><a href="#experience" class="hover:text-brand-800">The Experience</a></li>
             <li><a href="#services" class="hover:text-brand-800">What We Create</a></li>
-            <li><a href="#portfolio" class="hover:text-brand-800">Our Work</a></li>
+            <li><a href="#galleries" class="hover:text-brand-800">Galleries</a></li>
             <li><a href={consultationUrl} class="hover:text-brand-800">Consultation</a></li>
           </ul>
         </div>
