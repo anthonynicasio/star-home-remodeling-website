@@ -345,7 +345,7 @@ const localBusinessSchema = {
         <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {products.map((product, index) => (
             <article class="group overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-soft)]">
-              <a href={product.href} aria-label={`View ${product.name} on the live Caruso Florist store`}>
+              <div>
                 <div class:list={['relative aspect-[4/5] p-4 sm:p-6', product.stage]}>
                   {index === 0 && <span class="absolute left-3 top-3 z-10 rounded-full bg-brand-800 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-white">Most loved</span>}
                   <div class="h-full overflow-hidden rounded-[7rem_7rem_1.5rem_1.5rem] border border-white/80 bg-white/35">
@@ -359,20 +359,12 @@ const localBusinessSchema = {
                     />
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="p-4 sm:p-5">
-                <h3 class="min-h-12 text-lg font-semibold leading-tight sm:text-2xl">
-                  <a href={product.href} class="hover:text-brand-700">{product.name}</a>
-                </h3>
+                <h3 class="min-h-12 text-lg font-semibold leading-tight sm:text-2xl">{product.name}</h3>
                 <div class="mt-4 flex items-center justify-between gap-3">
                   <span class="text-sm font-semibold text-brand-800">${product.price.toFixed(2)}</span>
-                  <a
-                    href={product.href}
-                    class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-800 transition hover:bg-brand-800 hover:text-white"
-                    aria-label={`View ${product.name} details`}
-                  >
-                    <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  <span class="text-xs text-muted">Standard</span>
                 </div>
                 <button
                   type="button"

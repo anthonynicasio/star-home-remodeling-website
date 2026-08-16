@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 
 type CartProduct = {
   id: string;
@@ -182,8 +183,10 @@ export default function DemoCart() {
         {announcement}
       </span>
 
-      {isOpen && (
-        <div className="fixed inset-0 z-[100]">
+      {hasHydrated &&
+        isOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-[100]">
           <button
             type="button"
             className="absolute inset-0 h-full w-full cursor-default bg-brand-950/45 backdrop-blur-[2px]"
@@ -529,8 +532,9 @@ export default function DemoCart() {
               </div>
             )}
           </section>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
