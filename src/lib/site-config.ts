@@ -1,64 +1,58 @@
 export const siteConfig = {
-  name: 'Star Home Remodeling',
-  shortName: 'Star',
-  tagline: 'Roofs, siding & windows, done right the first time.',
+  name: 'Caruso Florist & Flower Delivery',
+  shortName: 'Caruso Florist',
+  tagline: 'Handcrafted flowers, delivered across Washington, DC.',
   description:
-    'Family-run home improvement contractor serving Fairfax, VA and the greater DMV. Roofing, siding, windows, doors, gutters, and remodeling.',
-  url: 'https://starhrc.com',
+    'Family and veteran-owned Washington, DC florist creating handcrafted arrangements and offering dependable same-day flower delivery.',
+  url: 'https://www.carusoflorist.net',
   phone: {
-    primary: '703-863-1919',
-    primaryTel: '+17038631919',
-    secondary: '703-228-9525', // TODO: confirm with client    still in use?
-    secondaryTel: '+17032289525',
+    primary: '(202) 223-3816',
+    primaryTel: '+12022233816',
+    secondary: '',
+    secondaryTel: '',
   },
-  email: 'info@starhrc.com', // TODO: confirm with client
+  email: 'info@carusoflorist.net',
   address: {
-    street: '', // TODO: confirm with client    not published on current site
-    city: 'Fairfax',
-    state: 'VA',
-    zip: '', // TODO: confirm with client
+    street: '1717 M Street NW',
+    city: 'Washington',
+    state: 'DC',
+    zip: '20036',
     country: 'US',
   },
   hours: {
-    weekdays: 'Mon–Fri: 8:00 AM – 6:00 PM',
-    saturday: 'Sat: 9:00 AM – 2:00 PM',
-    sunday: 'Sun: Closed',
+    weekdays: 'Monday–Friday: 6:00 AM – 5:00 PM',
+    saturday: 'Saturday: 6:00 AM – 5:00 PM',
+    sunday: 'Sunday: 7:00 AM – 12:00 PM',
   },
   social: {
-    facebook: 'https://www.facebook.com/1104128769453901', // TODO: confirm vanity URL
-    instagram: '', // TODO: confirm with client
-    google: '', // TODO: confirm with client
+    facebook: '' as string,
+    instagram: '' as string,
+    google: '' as string,
   },
-  // Positioning that is standard for licensed contractors. The license NUMBER is
-  // only displayed when provided below, so nothing fabricated is ever shown.
-  licensedAndInsured: true,
+  licensedAndInsured: false,
   license: {
-    number: '', // Add the state license # to display it in the footer.
+    number: '',
     insurance: '',
   },
-  warranty: '', // Add warranty wording once confirmed to surface it on the site.
-  // Star rating + review count are only rendered when both are filled in.
+  warranty: '',
   reviewCount: '',
   rating: '',
   promo: {
-    enabled: false, // TODO: confirm any current seasonal offer
-    message: 'Free roof & gutter inspection this season.',
-    href: '/get-estimate',
+    enabled: true,
+    message: 'Same-day delivery available across Washington, DC',
+    href: 'https://www.carusoflorist.net/',
   },
   serviceArea: [
-    'Fairfax',
-    'Arlington',
-    'Alexandria',
-    'Loudoun County',
-    'Fairfax County',
-    'Prince William County',
-    'Montgomery County, MD',
-    'Prince George\'s County, MD',
     'Washington, DC',
-  ], // TODO: confirm exact cities/counties with client
-  dmvZipPrefixes: ['20', '21', '22', '20'], // DC, MD, Northern VA ZIP prefixes (approximate)
-  ga4Id: '', // TODO: client GA4 ID
-  leadEmail: '', // TODO: confirm client's preferred CRM/email destination
+    'Georgetown',
+    'Capitol Hill',
+    'Dupont Circle',
+    'Downtown Washington',
+    'Woodley Park',
+  ],
+  dmvZipPrefixes: ['20'],
+  ga4Id: '',
+  leadEmail: '',
 } as const;
 
 export function formatPhone(phone: string): string {
