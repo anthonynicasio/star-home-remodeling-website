@@ -8,67 +8,138 @@ import HeroQuoteForm from './islands/HeroQuoteForm';
 interface Props {
   eyebrow: string;
   title: string;
+  titleAccent: string;
   subtitle: string;
   bullets: string[];
   image: ImageMetadata;
   imageAlt: string;
 }
 
-const { eyebrow, title, subtitle, bullets, image, imageAlt } = Astro.props;
+const { eyebrow, title, titleAccent, subtitle, bullets, image, imageAlt } = Astro.props;
 ---
 
-<section class="relative overflow-hidden bg-brand-900">
-  <Image
-    src={image}
-    alt={imageAlt}
-    class="absolute inset-0 h-full w-full object-cover"
-    loading="eager"
-    fetchpriority="high"
-    widths={[640, 1024, 1920]}
-    sizes="100vw"
-  />
-  <div class="absolute inset-0 bg-gradient-to-br from-brand-900/90 via-brand-900/72 to-brand-900/52"></div>
-
-  <div class="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:py-24 lg:px-8">
-    <div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur-sm">
-        <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
-        {eyebrow}
-      </p>
-      <h1 class="text-display mt-5 max-w-xl text-balance text-3xl font-bold text-paper sm:text-4xl lg:text-5xl">
-        {title}
-      </h1>
-      <p class="mt-5 max-w-xl text-base text-brand-50/85 sm:text-lg">{subtitle}</p>
-
-      <ul class="mt-7 grid max-w-xl gap-x-6 gap-y-3 sm:grid-cols-2">
-        {bullets.map((bullet) => (
-          <li class="flex items-start gap-2.5 text-sm font-medium text-paper">
-            <Icon name="lucide:check" class="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-            <span>{bullet}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a href="#quote-form" class="btn btn-primary">Get a Free Quote</a>
-        <a
-          href="/services"
-          class="btn btn-secondary border-paper/30 text-paper hover:bg-paper hover:text-brand-900"
-        >
-          View Our Services
-        </a>
+<section class="hero relative isolate overflow-hidden bg-canvas lg:bg-brand-900" aria-labelledby="hero-title">
+  <div class="mx-auto grid max-w-6xl lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8 lg:py-20">
+    <div class="relative px-5 pb-7 pt-9 sm:px-6 sm:py-12 lg:static lg:p-0">
+      <div class="absolute inset-0 overflow-hidden bg-brand-900">
+        <Image
+          src={image}
+          alt={imageAlt}
+          class="hero-image h-full w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+          widths={[1024, 1600, 1920]}
+          sizes="(max-width: 1023px) 1024px, 100vw"
+        />
+        <div class="hero-overlay absolute inset-0"></div>
       </div>
 
-      <p class="mt-6 text-sm text-brand-50/80">
-        Prefer to talk? Call
-        <a href={`tel:${siteConfig.phone.primaryTel}`} class="font-semibold text-gold hover:underline">
-          {siteConfig.phone.primary}
-        </a>
-      </p>
+      <div class="relative">
+        <p class="hero-eyebrow flex items-center gap-2 font-semibold uppercase text-gold">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+          {eyebrow}
+        </p>
+        <h1 id="hero-title" class="hero-title text-display mt-4 max-w-xl font-bold text-paper lg:mt-5">
+          {title}
+          <span class="block text-gold">{titleAccent}</span>
+        </h1>
+        <p class="hero-subtitle mt-4 max-w-lg text-brand-50/90 lg:mt-5">{subtitle}</p>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
+          <a href="#quote-form" class="btn btn-primary min-h-13">
+            Get a Free Quote
+            <Icon name="lucide:arrow-right" class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/services"
+            class="btn btn-secondary min-h-13 border-paper/40 text-paper hover:bg-paper hover:text-brand-900"
+          >
+            View Our Services
+          </a>
+        </div>
+
+        <ul class="hero-benefits mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-paper/20 pt-5">
+          {bullets.map((bullet) => (
+            <li class="flex items-center gap-1.5 font-medium text-paper">
+              <Icon name="lucide:check" class="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p class="hero-phone mt-2 flex flex-wrap items-center gap-x-1 text-brand-50/85 lg:mt-4">
+          Prefer to talk?
+          <a href={`tel:${siteConfig.phone.primaryTel}`} class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-gold hover:underline">
+            <Icon name="lucide:phone" class="h-3.5 w-3.5" aria-hidden="true" />
+            {siteConfig.phone.primary}
+          </a>
+        </p>
+      </div>
     </div>
 
-    <div id="quote-form" class="scroll-mt-24">
+    <div id="quote-form" class="relative scroll-mt-20 px-5 pb-10 pt-6 sm:px-6 sm:py-10 lg:scroll-mt-32 lg:p-0">
       <HeroQuoteForm client:load />
     </div>
   </div>
 </section>
+
+<style>
+  .hero-title {
+    font-size: clamp(2rem, 9.6vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .hero-benefits,
+  .hero-phone {
+    font-size: 0.8125rem;
+  }
+
+  .hero-image {
+    object-position: 54% center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(180deg, rgb(15 42 27 / 0.92), rgb(15 42 27 / 0.74) 52%, rgb(15 42 27 / 0.94));
+  }
+
+  @media (min-width: 640px) {
+    .hero-title {
+      font-size: 3.5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8125rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+    }
+
+    .hero-benefits,
+    .hero-phone {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: clamp(3rem, 4.5vw, 3.75rem);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(100deg, rgb(15 42 27 / 0.94), rgb(15 42 27 / 0.74) 52%, rgb(15 42 27 / 0.48));
+    }
+  }
+</style>

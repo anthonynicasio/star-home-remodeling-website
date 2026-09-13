@@ -60,6 +60,10 @@ export default function HeroQuoteForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (step < 2) {
+      next();
+      return;
+    }
     setError(null);
 
     const payload = {
@@ -115,12 +119,12 @@ export default function HeroQuoteForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="card p-6 sm:p-7"
+      className="card p-5 sm:p-7"
       aria-label="Request a free quote"
     >
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-display text-xl font-bold text-brand-900">Get your free quote</h2>
-        <span className="text-xs font-semibold text-stone-400">Step {step + 1} of 3</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
+        <h2 className="text-display text-[1.5rem] font-bold text-brand-900 sm:text-[1.75rem]">Get your free quote</h2>
+        <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-stone-400">Step {step + 1} of 3</span>
       </div>
 
       {/* Progress */}
@@ -266,11 +270,11 @@ export default function HeroQuoteForm() {
           </button>
         )}
         {step < 2 ? (
-          <button type="button" onClick={next} className="btn btn-primary inline-flex flex-1">
+          <button key="continue" type="submit" className="btn btn-primary inline-flex flex-1">
             Continue <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
         ) : (
-          <button type="submit" disabled={submitting} className="btn btn-primary flex-1">
+          <button key="submit" type="submit" disabled={submitting} className="btn btn-primary flex-1">
             {submitting ? 'Sending…' : 'Get my free quote'}
           </button>
         )}
